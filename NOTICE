@@ -6,7 +6,7 @@ Third-party material retains its own copyright notices and license terms.
 Android NDK r27c (27.2.12479018)
 The selected sysroot headers come from the NDK, including Linux headers
 processed by Bionic. See sysroot/NOTICE, sysroot/NOTICE.toolchain and the
-notices in individual files. abi/abilists records public ABI metadata
+notices in individual files. abi/abilists and abi/platform.txt record public ABI metadata
 derived from the NDK libraries for ARM64 and x86_64 at API levels 29–35.
 
 Android Open Source Project

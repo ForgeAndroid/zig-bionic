@@ -11,6 +11,9 @@ for lib in libc libm libdl; do
     "$ZIG" cc -target "$target" -nostdlib -shared -Wl,-soname,"$lib.so" \
         -Wl,--version-script="$lib.map" "$lib.s" -o "$lib.so"
 done
+for lib in libandroid liblog; do
+    "$ZIG" cc -target "$target" -nostdlib -shared -Wl,-soname,"$lib.so" "$lib.s" -o "$lib.so"
+done
 for kind in dynamic so; do
     src=crtbegin
     [ "$kind" = dynamic ] || src=crtbegin_so

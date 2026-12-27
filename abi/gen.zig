@@ -47,8 +47,7 @@ pub fn main(init: std.process.Init) !void {
                 try out.print("{s} {s}\n", .{ if (flags & 64 == 0) ".globl" else ".weak", name });
                 switch (kind) {
                     'F' => {
-                        try out.print(".text\n.type {s},%function\n{s}:\n", .{ name, name });
-                        try out.writeAll(if (arm) "brk #0\nnop\n" else "int3\n");
+                        try emitFunction(out, name, arm);
                     },
                     'O', 'T' => {
                         try out.writeAll(if (kind == 'T') ".section .tbss,\"awT\",%nobits\n" else ".bss\n");
@@ -68,4 +67,27 @@ pub fn main(init: std.process.Init) !void {
         try cwd.writeFile(init.io, .{ .sub_path = try std.fmt.allocPrint(alloc, "{s}.s", .{lib}), .data = code.written() });
         try cwd.writeFile(init.io, .{ .sub_path = try std.fmt.allocPrint(alloc, "{s}.map", .{lib}), .data = map.written() });
     }
+
+    // The NDK exports these functions without ELF symbol versions.
+    for ([_][]const u8{ "libandroid", "liblog" }) |lib| {
+        var code = std.Io.Writer.Allocating.init(alloc);
+        var lines = std.mem.tokenizeAny(u8, @embedFile("platform.txt"), "\r\n");
+        while (lines.next()) |line| {
+            var fields = std.mem.tokenizeScalar(u8, line, ' ');
+            if (!same(u8, fields.next() orelse return error.BadLibrary, lib)) continue;
+            const first = try std.fmt.parseInt(u8, fields.next() orelse return error.BadApi, 10);
+            if (api < first) continue;
+            const name = fields.next() orelse return error.BadTable;
+            try code.writer.print(".globl {s}\n", .{name});
+            try emitFunction(&code.writer, name, arm);
+            try code.writer.print(".size {s},.-{s}\n", .{ name, name });
+        }
+        if (code.written().len == 0) return error.BadTable;
+        try std.Io.Dir.cwd().writeFile(init.io, .{ .sub_path = try std.fmt.allocPrint(alloc, "{s}.s", .{lib}), .data = code.written() });
+    }
+}
+
+fn emitFunction(out: *std.Io.Writer, name: []const u8, arm: bool) !void {
+    try out.print(".text\n.type {s},%function\n{s}:\n", .{ name, name });
+    try out.writeAll(if (arm) "brk #0\nnop\n" else "int3\n");
 }

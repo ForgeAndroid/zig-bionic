@@ -17,4 +17,10 @@ pub fn build(b: *std.Build) void {
     const hello = b.addExecutable(.{ .name = "hello-c", .root_module = c });
     bionic.link(dep, hello);
     b.installArtifact(hello);
+    const platform = b.createModule(.{ .target = target, .optimize = .ReleaseSmall, .root_source_file = b.path("platform.zig") });
+    const demo = b.addExecutable(.{ .name = "platform", .root_module = platform });
+    bionic.link(dep, demo);
+    platform.linkSystemLibrary("android", .{ .use_pkg_config = .no });
+    platform.linkSystemLibrary("log", .{ .use_pkg_config = .no });
+    b.installArtifact(demo);
 }

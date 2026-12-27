@@ -1,12 +1,12 @@
 """Maintainer tool. Read NDK sysroot/usr/lib or a test.sh output tree."""
 import collections, pathlib, subprocess, re, sys
-def collect(root, generated=False):
+def collect(root, generated=False, platform=False):
     masks = collections.defaultdict(int)
     total = 0
     for i, arch in enumerate(('aarch64','x86_64')):
         for api in range(29,36):
             d = root / (f'{arch}-{api}/stubs' if generated else f'{arch}-linux-android/{api}')
-            for lib in ('libc','libdl','libm'):
+            for lib in ('libc','libdl','libm','libandroid','liblog'):
                 path = d / (lib+'.so')
                 def elf(*opts):
                     return subprocess.check_output(['readelf','-W',*opts,path],text=True)
@@ -17,9 +17,14 @@ def collect(root, generated=False):
                     fields = row.split()
                     if not fields or not fields[0].endswith(':') or not fields[0][:-1].isdigit() or fields[0]=='0:': continue
                     _, _, size, kind, bind, vis, ndx, sym = fields
-                    name, version = sym.split('@@')
+                    if lib in ('libandroid', 'liblog'):
+                        assert '@' not in sym and kind == 'FUNC', row
+                        name, version = sym, '-'
+                    else:
+                        name, version = sym.split('@@')
+                        assert re.fullmatch(r'LIBC\w*',version), row
                     assert bind=='GLOBAL' and vis=='DEFAULT' and ndx!='UND' and name not in names, row
-                    assert re.fullmatch(r'[a-zA-Z_][a-zA-Z_0-9]*',name) and re.fullmatch(r'LIBC\w*',version), row
+                    assert re.fullmatch(r'[a-zA-Z_][a-zA-Z_0-9]*',name), row
                     names.add(name)
                     if kind=='FUNC':
                         assert int(size)==(8 if i==0 else 1)
@@ -30,13 +35,22 @@ def collect(root, generated=False):
                     masks[lib,version,tag,name] |= 1 << (7*i+api-29)
                     total+=1
                 assert names, path
-    print(total, 'exports checked across 42 shared libraries', file=sys.stderr)
+    print(total, 'exports checked across 70 shared libraries', file=sys.stderr)
     prev=None
     for (lib,version,kind,name),mask in sorted(masks.items()):
+        if platform:
+            if version != '-':
+                continue
+            # Both architectures must export the same functions from this API onward.
+            first = (mask & -mask).bit_length() - 1
+            levels = (1 << 7) - (1 << first)
+            assert first < 7 and mask == (levels | (levels << 7)), (name, mask)
+            yield f'{lib} {29+first} {name}\n'
+            continue
         group=(lib,version,kind,mask)
         if group!=prev:
             yield f'!{lib} {version} {kind} {mask:x}\n'
             prev=group
         yield name+'\n'
 if __name__=='__main__':
-    sys.stdout.writelines(collect(pathlib.Path(sys.argv[1]),sys.argv[2:]==['--generated']))
+    sys.stdout.writelines(collect(pathlib.Path(sys.argv[1]),'--generated' in sys.argv, '--platform' in sys.argv))

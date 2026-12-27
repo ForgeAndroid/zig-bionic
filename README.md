@@ -11,8 +11,9 @@ Android's system Bionic libraries.
 - **Host tools** — Zig 0.17.1 on `PATH`, POSIX `sh`, GNU coreutils, `sed` and
   `flock`. The test suite also uses `readelf`.
 
-The package covers `libc`, `libm` and `libdl`. It does not supply libc++,
-liblog, libandroid, static linking, the Android SDK or APK packaging tools.
+The package supports dynamic linking against `libc`, `libm`, `libdl`,
+`libandroid` and `liblog`. It does not supply libc++, static linking, the
+Android SDK or APK packaging tools.
 
 ## Quick start
 
@@ -76,6 +77,21 @@ Build with an explicit API level, for example
 `zig build -Dtarget=aarch64-linux-android.29`. The helper enables dynamic
 linking and libc, sets the library search path and supplies Zig's libc profile.
 
+### Android platform libraries
+
+Request the libraries your code uses after calling `bionic.link`. For example,
+[platform.zig](examples/platform.zig) calls `ALooper_forThread` and sends a
+message to logcat with `__android_log_write`.
+
+```zig
+exe.root_module.linkSystemLibrary("android", .{ .use_pkg_config = .no });
+exe.root_module.linkSystemLibrary("log", .{ .use_pkg_config = .no });
+```
+
+With `bionic-cc`, append `-landroid -llog` to the compile command. The Android
+loader resolves these libraries on the device. Choose a minimum API level
+that provides all required functions.
+
 ## Use the compiler directly
 
 ```sh
@@ -85,15 +101,17 @@ zig build-exe examples/main.zig -target aarch64-linux-android.30 -lc -dynamic --
 ```
 
 The profile contains absolute paths. Regenerate it if you move the package.
-For explicit `-ldl` or `-lm`, use `bionic-cc` or pass `-L` with the profile's
+For explicit `-ldl`, `-lm`, `-landroid` or `-llog`, use `bionic-cc` or pass `-L` with the profile's
 `crt_dir` value.
 
 ## How it works
 
 1. For each architecture and API level, [gen.zig](abi/gen.zig) selects symbols
-   from `abi/abilists` and writes assembly and ELF version scripts.
-2. `zig cc -nostdlib` builds linker stubs for `libc.so`, `libm.so` and
-   `libdl.so` with the expected SONAMEs, symbol types and versions.
+   from `abi/abilists` and writes assembly and ELF version scripts. For the
+   unversioned functions in libandroid and liblog, `abi/platform.txt` lists
+   the first supported API level in the 29–35 range for both architectures.
+2. `zig cc -nostdlib` builds linker stubs for `libc.so`, `libm.so`, `libdl.so`,
+   `libandroid.so` and `liblog.so` with the expected SONAMEs, symbol types and versions.
 3. Zig compiles the CRT startup and termination objects from C and assembly.
 4. [profile.sh](profile.sh) emits a libc profile pointing to the headers and
    generated files. It uses `flock` and an atomic rename for concurrent builds.
@@ -121,6 +139,8 @@ and GNU readelf. Set `NDK` to the unpacked NDK directory.
 python3 tools/abi.py test-out --generated > generated.txt
 python3 tools/abi.py "$NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib" > reference.txt
 cmp generated.txt reference.txt
+python3 tools/abi.py "$NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib" --platform > platform.txt
+cmp platform.txt abi/platform.txt
 ```
 
 ## Long-term goal

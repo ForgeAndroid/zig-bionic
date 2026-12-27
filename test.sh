@@ -23,6 +23,9 @@ for arch in aarch64 x86_64; do
         for f in hello-c hello-zig; do
             readelf -l "$dir/bin/$f" | grep -q /system/bin/linker64
         done
+        for lib in libandroid liblog; do
+            readelf -d "$dir/bin/platform" | grep -Fq "Shared library: [$lib.so]"
+        done
         echo "$arch API $api OK"
     done
 done

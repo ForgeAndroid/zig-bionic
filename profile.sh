@@ -10,7 +10,7 @@ cache=${ZIG_BIONIC_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/zig-bionic}
 mkdir -p "$cache"
 cache=$(cd "$cache" && pwd)
 version=$("$ZIG" version)
-key=$(cd "$root" && sha256sum abi/*.zig abi/abilists crt/* generate.sh sysroot/source.properties)
+key=$(cd "$root" && sha256sum abi/*.zig abi/abilists abi/platform.txt crt/* generate.sh sysroot/source.properties)
 digest=$(printf '%s\n' "$key" "$version" | sha256sum | cut -d' ' -f1)
 crt=$cache/$digest/$triple/$2
 mkdir -p "$(dirname "$crt")"
