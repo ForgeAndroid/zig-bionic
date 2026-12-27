@@ -1,0 +1,11 @@
+.zig-cache/
+zig-out/
+__pycache__/
+/test-out/
+/hello
+/hello-c
+/hello-zig
+/libanswer.so
+/libc.txt
+/generated.txt
+/reference.txt

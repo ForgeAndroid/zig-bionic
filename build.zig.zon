@@ -1,0 +1,7 @@
+.{
+    .name = .bionic,
+    .version = "0.1.0",
+    .fingerprint = 0x2154fbbddbbbdb8d,
+    .minimum_zig_version = "0.17.1",
+    .paths = .{ "build.zig", "build.zig.zon", "profile.sh", "generate.sh", "abi", "crt", "tools", "sysroot", "examples", "README.md", "LICENSE", "NOTICE", "test.sh", "bionic-cc" },
+}
