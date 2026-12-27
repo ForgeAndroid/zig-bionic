@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+if [ "$#" -lt 3 ]; then
+    echo "usage: $0 aarch64|x86_64 API file.c [other zig cc flags]" >&2
+    exit 2
+fi
+root=$(CDPATH= cd -P "$(dirname "$0")" && pwd)
+cfg=$(mktemp "${TMPDIR:-/tmp}/zig-bionic.XXXXXXXX")
+trap 'rm -f "$cfg"' EXIT
+sh "$root/profile.sh" "$1" "$2" > "$cfg"
+target=$1-linux-android.$2
+libs=$(sed -n "s/^crt_dir=//p" "$cfg")
+shift 2
+for opt in "$@"; do
+    case "$opt" in -static|-static-pie|--static) echo "Only dynamic Android linking is supported" >&2; exit 2;; esac
+done
+ZIG_LIBC="$cfg" zig cc -target "$target" -dynamic -L"$libs" "$@"
