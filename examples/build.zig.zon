@@ -1,0 +1,7 @@
+.{
+    .name = .demo,
+    .fingerprint = 0xd642dfa00c704cb2,
+    .version = "0.0.0",
+    .dependencies = .{ .bionic = .{ .path = ".." } },
+    .paths = .{""},
+}
