@@ -12,7 +12,8 @@ Android's system Bionic libraries.
   `flock`. The test suite also uses `readelf`.
 
 The package supports dynamic linking against `libc`, `libm`, `libdl`,
-`libandroid` and `liblog`. It does not supply libc++, static linking, the
+`libandroid`, `liblog`, `libEGL`, `libGLESv2` and `libOpenSLES`. It does not
+supply libc++, static linking, the
 Android SDK or APK packaging tools.
 
 ## Quick start
@@ -92,6 +93,16 @@ With `bionic-cc`, append `-landroid -llog` to the compile command. The Android
 loader resolves these libraries on the device. Choose a minimum API level
 that provides all required functions.
 
+For an OpenGL ES 2 application, link `EGL` and `GLESv2` the same way.
+The names are case-sensitive. Use `OpenSLES` for legacy audio code that
+links directly to OpenSL ES (deprecated since API 30). The
+[media link probe](examples/media.c) exercises all three libraries.
+
+```sh
+./bionic-cc aarch64 29 -Os -fPIC -shared -Wl,--no-undefined \
+    examples/media.c -lEGL -lGLESv2 -lOpenSLES -o libmedia.so
+```
+
 ## Use the compiler directly
 
 ```sh
@@ -101,17 +112,19 @@ zig build-exe examples/main.zig -target aarch64-linux-android.30 -lc -dynamic --
 ```
 
 The profile contains absolute paths. Regenerate it if you move the package.
-For explicit `-ldl`, `-lm`, `-landroid` or `-llog`, use `bionic-cc` or pass `-L` with the profile's
+For explicit system libraries, use `bionic-cc` or pass `-L` with the profile's
 `crt_dir` value.
 
 ## How it works
 
 1. For each architecture and API level, [gen.zig](abi/gen.zig) selects symbols
    from `abi/abilists` and writes assembly and ELF version scripts. For the
-   unversioned functions in libandroid and liblog, `abi/platform.txt` lists
+   unversioned platform symbols, `abi/platform.txt` lists
    the first supported API level in the 29–35 range for both architectures.
+   A trailing `O<size>` denotes an object and its stub size in bytes.
 2. `zig cc -nostdlib` builds linker stubs for `libc.so`, `libm.so`, `libdl.so`,
-   `libandroid.so` and `liblog.so` with the expected SONAMEs, symbol types and versions.
+   `libandroid.so`, `liblog.so`, `libEGL.so`, `libGLESv2.so` and `libOpenSLES.so`
+   with the expected SONAMEs, symbol types and versions.
 3. Zig compiles the CRT startup and termination objects from C and assembly.
 4. [profile.sh](profile.sh) emits a libc profile pointing to the headers and
    generated files. It uses `flock` and an atomic rename for concurrent builds.

@@ -26,6 +26,12 @@ for arch in aarch64 x86_64; do
         for lib in libandroid liblog; do
             readelf -d "$dir/bin/platform" | grep -Fq "Shared library: [$lib.so]"
         done
+        ./bionic-cc "$arch" "$api" -Os -fPIC -shared -Wno-deprecated-declarations -Wl,--no-undefined \
+            examples/media.c -lEGL -lGLESv2 -lOpenSLES -o "$dir/libmedia.so"
+        for lib in libEGL libGLESv2 libOpenSLES; do
+            readelf -d "$dir/libmedia.so" | grep -Fq "Shared library: [$lib.so]"
+        done
+        readelf -Ws "$dir/stubs/libOpenSLES.so" | grep -Eq 'OBJECT .* SL_IID_ENGINE$'
         echo "$arch API $api OK"
     done
 done

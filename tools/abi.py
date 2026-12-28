@@ -1,12 +1,15 @@
 """Maintainer tool. Read NDK sysroot/usr/lib or a test.sh output tree."""
 import collections, pathlib, subprocess, re, sys
+platform_libs = ('libandroid', 'liblog', 'libEGL', 'libGLESv2', 'libOpenSLES')
+libs = ('libc', 'libdl', 'libm') + platform_libs
+
 def collect(root, generated=False, platform=False):
     masks = collections.defaultdict(int)
     total = 0
     for i, arch in enumerate(('aarch64','x86_64')):
         for api in range(29,36):
             d = root / (f'{arch}-{api}/stubs' if generated else f'{arch}-linux-android/{api}')
-            for lib in ('libc','libdl','libm','libandroid','liblog'):
+            for lib in libs:
                 path = d / (lib+'.so')
                 def elf(*opts):
                     return subprocess.check_output(['readelf','-W',*opts,path],text=True)
@@ -17,8 +20,8 @@ def collect(root, generated=False, platform=False):
                     fields = row.split()
                     if not fields or not fields[0].endswith(':') or not fields[0][:-1].isdigit() or fields[0]=='0:': continue
                     _, _, size, kind, bind, vis, ndx, sym = fields
-                    if lib in ('libandroid', 'liblog'):
-                        assert '@' not in sym and kind == 'FUNC', row
+                    if lib in platform_libs:
+                        assert '@' not in sym and kind in ('FUNC', 'OBJECT'), row
                         name, version = sym, '-'
                     else:
                         name, version = sym.split('@@')
@@ -35,17 +38,18 @@ def collect(root, generated=False, platform=False):
                     masks[lib,version,tag,name] |= 1 << (7*i+api-29)
                     total+=1
                 assert names, path
-    print(total, 'exports checked across 70 shared libraries', file=sys.stderr)
+    print(total, 'exports checked across', 14 * len(libs), 'shared libraries', file=sys.stderr)
     prev=None
     for (lib,version,kind,name),mask in sorted(masks.items()):
         if platform:
             if version != '-':
                 continue
-            # Both architectures must export the same functions from this API onward.
+            # Both architectures must export the same symbols from this API onward.
             first = (mask & -mask).bit_length() - 1
             levels = (1 << 7) - (1 << first)
             assert first < 7 and mask == (levels | (levels << 7)), (name, mask)
-            yield f'{lib} {29+first} {name}\n'
+            suffix = '' if kind == 'F' else f' {kind}'
+            yield f'{lib} {29+first} {name}{suffix}\n'
             continue
         group=(lib,version,kind,mask)
         if group!=prev:

@@ -1,3 +1,336 @@
+libEGL 29 eglBindAPI
+libEGL 29 eglBindTexImage
+libEGL 29 eglChooseConfig
+libEGL 29 eglClientWaitSync
+libEGL 29 eglClientWaitSyncKHR
+libEGL 29 eglCopyBuffers
+libEGL 29 eglCreateContext
+libEGL 29 eglCreateImage
+libEGL 29 eglCreateImageKHR
+libEGL 29 eglCreateNativeClientBufferANDROID
+libEGL 29 eglCreatePbufferFromClientBuffer
+libEGL 29 eglCreatePbufferSurface
+libEGL 29 eglCreatePixmapSurface
+libEGL 29 eglCreatePlatformPixmapSurface
+libEGL 29 eglCreatePlatformWindowSurface
+libEGL 29 eglCreateStreamFromFileDescriptorKHR
+libEGL 29 eglCreateStreamKHR
+libEGL 29 eglCreateStreamProducerSurfaceKHR
+libEGL 29 eglCreateSync
+libEGL 29 eglCreateSyncKHR
+libEGL 29 eglCreateWindowSurface
+libEGL 29 eglDestroyContext
+libEGL 29 eglDestroyImage
+libEGL 29 eglDestroyImageKHR
+libEGL 29 eglDestroyStreamKHR
+libEGL 29 eglDestroySurface
+libEGL 29 eglDestroySync
+libEGL 29 eglDestroySyncKHR
+libEGL 29 eglGetConfigAttrib
+libEGL 29 eglGetConfigs
+libEGL 29 eglGetCurrentContext
+libEGL 29 eglGetCurrentDisplay
+libEGL 29 eglGetCurrentSurface
+libEGL 29 eglGetDisplay
+libEGL 29 eglGetError
+libEGL 29 eglGetNativeClientBufferANDROID
+libEGL 29 eglGetPlatformDisplay
+libEGL 29 eglGetProcAddress
+libEGL 29 eglGetStreamFileDescriptorKHR
+libEGL 29 eglGetSyncAttrib
+libEGL 29 eglGetSyncAttribKHR
+libEGL 29 eglGetSystemTimeFrequencyNV
+libEGL 29 eglGetSystemTimeNV
+libEGL 29 eglInitialize
+libEGL 29 eglLockSurfaceKHR
+libEGL 29 eglMakeCurrent
+libEGL 29 eglPresentationTimeANDROID
+libEGL 29 eglQueryAPI
+libEGL 29 eglQueryContext
+libEGL 29 eglQueryStreamKHR
+libEGL 29 eglQueryStreamTimeKHR
+libEGL 29 eglQueryStreamu64KHR
+libEGL 29 eglQueryString
+libEGL 29 eglQuerySurface
+libEGL 29 eglReleaseTexImage
+libEGL 29 eglReleaseThread
+libEGL 29 eglSetDamageRegionKHR
+libEGL 29 eglSignalSyncKHR
+libEGL 29 eglStreamAttribKHR
+libEGL 29 eglStreamConsumerAcquireKHR
+libEGL 29 eglStreamConsumerGLTextureExternalKHR
+libEGL 29 eglStreamConsumerReleaseKHR
+libEGL 29 eglSurfaceAttrib
+libEGL 29 eglSwapBuffers
+libEGL 29 eglSwapBuffersWithDamageKHR
+libEGL 29 eglSwapInterval
+libEGL 29 eglTerminate
+libEGL 29 eglUnlockSurfaceKHR
+libEGL 29 eglWaitClient
+libEGL 29 eglWaitGL
+libEGL 29 eglWaitNative
+libEGL 29 eglWaitSync
+libEGL 29 eglWaitSyncKHR
+libGLESv2 29 glActiveTexture
+libGLESv2 29 glAttachShader
+libGLESv2 29 glBeginPerfMonitorAMD
+libGLESv2 29 glBindAttribLocation
+libGLESv2 29 glBindBuffer
+libGLESv2 29 glBindFramebuffer
+libGLESv2 29 glBindRenderbuffer
+libGLESv2 29 glBindTexture
+libGLESv2 29 glBindVertexArrayOES
+libGLESv2 29 glBlendColor
+libGLESv2 29 glBlendEquation
+libGLESv2 29 glBlendEquationSeparate
+libGLESv2 29 glBlendFunc
+libGLESv2 29 glBlendFuncSeparate
+libGLESv2 29 glBufferData
+libGLESv2 29 glBufferSubData
+libGLESv2 29 glCheckFramebufferStatus
+libGLESv2 29 glClear
+libGLESv2 29 glClearColor
+libGLESv2 29 glClearDepthf
+libGLESv2 29 glClearStencil
+libGLESv2 29 glColorMask
+libGLESv2 29 glCompileShader
+libGLESv2 29 glCompressedTexImage2D
+libGLESv2 29 glCompressedTexImage3DOES
+libGLESv2 29 glCompressedTexSubImage2D
+libGLESv2 29 glCompressedTexSubImage3DOES
+libGLESv2 29 glCopyTexImage2D
+libGLESv2 29 glCopyTexSubImage2D
+libGLESv2 29 glCopyTexSubImage3DOES
+libGLESv2 29 glCoverageMaskNV
+libGLESv2 29 glCoverageOperationNV
+libGLESv2 29 glCreateProgram
+libGLESv2 29 glCreateShader
+libGLESv2 29 glCullFace
+libGLESv2 29 glDeleteBuffers
+libGLESv2 29 glDeleteFencesNV
+libGLESv2 29 glDeleteFramebuffers
+libGLESv2 29 glDeletePerfMonitorsAMD
+libGLESv2 29 glDeleteProgram
+libGLESv2 29 glDeleteRenderbuffers
+libGLESv2 29 glDeleteShader
+libGLESv2 29 glDeleteTextures
+libGLESv2 29 glDeleteVertexArraysOES
+libGLESv2 29 glDepthFunc
+libGLESv2 29 glDepthMask
+libGLESv2 29 glDepthRangef
+libGLESv2 29 glDetachShader
+libGLESv2 29 glDisable
+libGLESv2 29 glDisableDriverControlQCOM
+libGLESv2 29 glDisableVertexAttribArray
+libGLESv2 29 glDiscardFramebufferEXT
+libGLESv2 29 glDrawArrays
+libGLESv2 29 glDrawElements
+libGLESv2 29 glEGLImageTargetRenderbufferStorageOES
+libGLESv2 29 glEGLImageTargetTexture2DOES
+libGLESv2 29 glEnable
+libGLESv2 29 glEnableDriverControlQCOM
+libGLESv2 29 glEnableVertexAttribArray
+libGLESv2 29 glEndPerfMonitorAMD
+libGLESv2 29 glEndTilingQCOM
+libGLESv2 29 glExtGetBufferPointervQCOM
+libGLESv2 29 glExtGetBuffersQCOM
+libGLESv2 29 glExtGetFramebuffersQCOM
+libGLESv2 29 glExtGetProgramBinarySourceQCOM
+libGLESv2 29 glExtGetProgramsQCOM
+libGLESv2 29 glExtGetRenderbuffersQCOM
+libGLESv2 29 glExtGetShadersQCOM
+libGLESv2 29 glExtGetTexLevelParameterivQCOM
+libGLESv2 29 glExtGetTexSubImageQCOM
+libGLESv2 29 glExtGetTexturesQCOM
+libGLESv2 29 glExtIsProgramBinaryQCOM
+libGLESv2 29 glExtTexObjectStateOverrideiQCOM
+libGLESv2 29 glFinish
+libGLESv2 29 glFinishFenceNV
+libGLESv2 29 glFlush
+libGLESv2 29 glFramebufferRenderbuffer
+libGLESv2 29 glFramebufferTexture2D
+libGLESv2 29 glFramebufferTexture2DMultisampleEXT
+libGLESv2 29 glFramebufferTexture2DMultisampleIMG
+libGLESv2 29 glFramebufferTexture3DOES
+libGLESv2 29 glFrontFace
+libGLESv2 29 glGenBuffers
+libGLESv2 29 glGenFencesNV
+libGLESv2 29 glGenFramebuffers
+libGLESv2 29 glGenPerfMonitorsAMD
+libGLESv2 29 glGenRenderbuffers
+libGLESv2 29 glGenTextures
+libGLESv2 29 glGenVertexArraysOES
+libGLESv2 29 glGenerateMipmap
+libGLESv2 29 glGetActiveAttrib
+libGLESv2 29 glGetActiveUniform
+libGLESv2 29 glGetAttachedShaders
+libGLESv2 29 glGetAttribLocation
+libGLESv2 29 glGetBooleanv
+libGLESv2 29 glGetBufferParameteriv
+libGLESv2 29 glGetBufferPointervOES
+libGLESv2 29 glGetDriverControlStringQCOM
+libGLESv2 29 glGetDriverControlsQCOM
+libGLESv2 29 glGetError
+libGLESv2 29 glGetFenceivNV
+libGLESv2 29 glGetFloatv
+libGLESv2 29 glGetFramebufferAttachmentParameteriv
+libGLESv2 29 glGetIntegerv
+libGLESv2 29 glGetPerfMonitorCounterDataAMD
+libGLESv2 29 glGetPerfMonitorCounterInfoAMD
+libGLESv2 29 glGetPerfMonitorCounterStringAMD
+libGLESv2 29 glGetPerfMonitorCountersAMD
+libGLESv2 29 glGetPerfMonitorGroupStringAMD
+libGLESv2 29 glGetPerfMonitorGroupsAMD
+libGLESv2 29 glGetProgramBinaryOES
+libGLESv2 29 glGetProgramInfoLog
+libGLESv2 29 glGetProgramiv
+libGLESv2 29 glGetRenderbufferParameteriv
+libGLESv2 29 glGetShaderInfoLog
+libGLESv2 29 glGetShaderPrecisionFormat
+libGLESv2 29 glGetShaderSource
+libGLESv2 29 glGetShaderiv
+libGLESv2 29 glGetString
+libGLESv2 29 glGetTexParameterfv
+libGLESv2 29 glGetTexParameteriv
+libGLESv2 29 glGetUniformLocation
+libGLESv2 29 glGetUniformfv
+libGLESv2 29 glGetUniformiv
+libGLESv2 29 glGetVertexAttribPointerv
+libGLESv2 29 glGetVertexAttribfv
+libGLESv2 29 glGetVertexAttribiv
+libGLESv2 29 glHint
+libGLESv2 29 glIsBuffer
+libGLESv2 29 glIsEnabled
+libGLESv2 29 glIsFenceNV
+libGLESv2 29 glIsFramebuffer
+libGLESv2 29 glIsProgram
+libGLESv2 29 glIsRenderbuffer
+libGLESv2 29 glIsShader
+libGLESv2 29 glIsTexture
+libGLESv2 29 glIsVertexArrayOES
+libGLESv2 29 glLineWidth
+libGLESv2 29 glLinkProgram
+libGLESv2 29 glMapBufferOES
+libGLESv2 29 glMultiDrawArraysEXT
+libGLESv2 29 glMultiDrawElementsEXT
+libGLESv2 29 glPixelStorei
+libGLESv2 29 glPolygonOffset
+libGLESv2 29 glProgramBinaryOES
+libGLESv2 29 glReadPixels
+libGLESv2 29 glReleaseShaderCompiler
+libGLESv2 29 glRenderbufferStorage
+libGLESv2 29 glRenderbufferStorageMultisampleEXT
+libGLESv2 29 glRenderbufferStorageMultisampleIMG
+libGLESv2 29 glSampleCoverage
+libGLESv2 29 glScissor
+libGLESv2 29 glSelectPerfMonitorCountersAMD
+libGLESv2 29 glSetFenceNV
+libGLESv2 29 glShaderBinary
+libGLESv2 29 glShaderSource
+libGLESv2 29 glStartTilingQCOM
+libGLESv2 29 glStencilFunc
+libGLESv2 29 glStencilFuncSeparate
+libGLESv2 29 glStencilMask
+libGLESv2 29 glStencilMaskSeparate
+libGLESv2 29 glStencilOp
+libGLESv2 29 glStencilOpSeparate
+libGLESv2 29 glTestFenceNV
+libGLESv2 29 glTexImage2D
+libGLESv2 29 glTexImage3DOES
+libGLESv2 29 glTexParameterf
+libGLESv2 29 glTexParameterfv
+libGLESv2 29 glTexParameteri
+libGLESv2 29 glTexParameteriv
+libGLESv2 29 glTexSubImage2D
+libGLESv2 29 glTexSubImage3DOES
+libGLESv2 29 glUniform1f
+libGLESv2 29 glUniform1fv
+libGLESv2 29 glUniform1i
+libGLESv2 29 glUniform1iv
+libGLESv2 29 glUniform2f
+libGLESv2 29 glUniform2fv
+libGLESv2 29 glUniform2i
+libGLESv2 29 glUniform2iv
+libGLESv2 29 glUniform3f
+libGLESv2 29 glUniform3fv
+libGLESv2 29 glUniform3i
+libGLESv2 29 glUniform3iv
+libGLESv2 29 glUniform4f
+libGLESv2 29 glUniform4fv
+libGLESv2 29 glUniform4i
+libGLESv2 29 glUniform4iv
+libGLESv2 29 glUniformMatrix2fv
+libGLESv2 29 glUniformMatrix3fv
+libGLESv2 29 glUniformMatrix4fv
+libGLESv2 29 glUnmapBufferOES
+libGLESv2 29 glUseProgram
+libGLESv2 29 glValidateProgram
+libGLESv2 29 glVertexAttrib1f
+libGLESv2 29 glVertexAttrib1fv
+libGLESv2 29 glVertexAttrib2f
+libGLESv2 29 glVertexAttrib2fv
+libGLESv2 29 glVertexAttrib3f
+libGLESv2 29 glVertexAttrib3fv
+libGLESv2 29 glVertexAttrib4f
+libGLESv2 29 glVertexAttrib4fv
+libGLESv2 29 glVertexAttribPointer
+libGLESv2 29 glViewport
+libOpenSLES 29 slCreateEngine
+libOpenSLES 29 slQueryNumSupportedEngineInterfaces
+libOpenSLES 29 slQuerySupportedEngineInterfaces
+libOpenSLES 29 SL_IID_3DCOMMIT O4
+libOpenSLES 29 SL_IID_3DDOPPLER O4
+libOpenSLES 29 SL_IID_3DGROUPING O4
+libOpenSLES 29 SL_IID_3DLOCATION O4
+libOpenSLES 29 SL_IID_3DMACROSCOPIC O4
+libOpenSLES 29 SL_IID_3DSOURCE O4
+libOpenSLES 29 SL_IID_ANDROIDACOUSTICECHOCANCELLATION O4
+libOpenSLES 29 SL_IID_ANDROIDAUTOMATICGAINCONTROL O4
+libOpenSLES 29 SL_IID_ANDROIDBUFFERQUEUESOURCE O4
+libOpenSLES 29 SL_IID_ANDROIDCONFIGURATION O4
+libOpenSLES 29 SL_IID_ANDROIDEFFECT O4
+libOpenSLES 29 SL_IID_ANDROIDEFFECTCAPABILITIES O4
+libOpenSLES 29 SL_IID_ANDROIDEFFECTSEND O4
+libOpenSLES 29 SL_IID_ANDROIDNOISESUPPRESSION O4
+libOpenSLES 29 SL_IID_ANDROIDSIMPLEBUFFERQUEUE O4
+libOpenSLES 29 SL_IID_AUDIODECODERCAPABILITIES O4
+libOpenSLES 29 SL_IID_AUDIOENCODER O4
+libOpenSLES 29 SL_IID_AUDIOENCODERCAPABILITIES O4
+libOpenSLES 29 SL_IID_AUDIOIODEVICECAPABILITIES O4
+libOpenSLES 29 SL_IID_BASSBOOST O4
+libOpenSLES 29 SL_IID_BUFFERQUEUE O4
+libOpenSLES 29 SL_IID_DEVICEVOLUME O4
+libOpenSLES 29 SL_IID_DYNAMICINTERFACEMANAGEMENT O4
+libOpenSLES 29 SL_IID_DYNAMICSOURCE O4
+libOpenSLES 29 SL_IID_EFFECTSEND O4
+libOpenSLES 29 SL_IID_ENGINE O4
+libOpenSLES 29 SL_IID_ENGINECAPABILITIES O4
+libOpenSLES 29 SL_IID_ENVIRONMENTALREVERB O4
+libOpenSLES 29 SL_IID_EQUALIZER O4
+libOpenSLES 29 SL_IID_LED O4
+libOpenSLES 29 SL_IID_METADATAEXTRACTION O4
+libOpenSLES 29 SL_IID_METADATATRAVERSAL O4
+libOpenSLES 29 SL_IID_MIDIMESSAGE O4
+libOpenSLES 29 SL_IID_MIDIMUTESOLO O4
+libOpenSLES 29 SL_IID_MIDITEMPO O4
+libOpenSLES 29 SL_IID_MIDITIME O4
+libOpenSLES 29 SL_IID_MUTESOLO O4
+libOpenSLES 29 SL_IID_NULL O4
+libOpenSLES 29 SL_IID_OBJECT O4
+libOpenSLES 29 SL_IID_OUTPUTMIX O4
+libOpenSLES 29 SL_IID_PITCH O4
+libOpenSLES 29 SL_IID_PLAY O4
+libOpenSLES 29 SL_IID_PLAYBACKRATE O4
+libOpenSLES 29 SL_IID_PREFETCHSTATUS O4
+libOpenSLES 29 SL_IID_PRESETREVERB O4
+libOpenSLES 29 SL_IID_RATEPITCH O4
+libOpenSLES 29 SL_IID_RECORD O4
+libOpenSLES 29 SL_IID_SEEK O4
+libOpenSLES 29 SL_IID_THREADSYNC O4
+libOpenSLES 29 SL_IID_VIBRA O4
+libOpenSLES 29 SL_IID_VIRTUALIZER O4
+libOpenSLES 29 SL_IID_VISUALIZATION O4
+libOpenSLES 29 SL_IID_VOLUME O4
 libandroid 29 AAssetDir_close
 libandroid 29 AAssetDir_getNextFileName
 libandroid 29 AAssetDir_rewind
